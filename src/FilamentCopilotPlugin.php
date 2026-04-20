@@ -59,6 +59,8 @@ class FilamentCopilotPlugin implements Plugin
 
     protected ?bool $respectAuthorization = null;
 
+    protected ?bool $showToolMessages = null;
+
     public static function make(): static
     {
         return app(static::class);
@@ -275,6 +277,18 @@ class FilamentCopilotPlugin implements Plugin
         return $this->respectAuthorization ?? config('filament-copilot.respect_authorization', true);
     }
 
+    public function showToolMessages(bool $show = true): static
+    {
+        $this->showToolMessages = $show;
+
+        return $this;
+    }
+
+    public function shouldShowToolMessages(): bool
+    {
+        return $this->showToolMessages ?? config('filament-copilot.show_tool_messages', true);
+    }
+
     public function register(Panel $panel): void
     {
         if ($this->managementEnabled) {
@@ -309,7 +323,8 @@ class FilamentCopilotPlugin implements Plugin
         );
     }
 
-    public function getIcon(string | BackedEnum | Htmlable | null $default = null): string | BackedEnum | Htmlable | null {
+    public function getIcon(string | BackedEnum | Htmlable | null $default = null): string | BackedEnum | Htmlable | null
+    {
         return $this->parentGetIcon($default ?? config('filament-copilot.icon', 'heroicon-o-sparkles'));
     }
 }

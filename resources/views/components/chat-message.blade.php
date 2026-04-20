@@ -5,6 +5,7 @@
     $isTool = ($msg['role'] ?? '') === 'tool';
     $isToolCall = ($msg['role'] ?? '') === 'tool_call';
     $isToolResult = ($msg['role'] ?? '') === 'tool_result';
+    $showToolMessages = \EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin::get()->shouldShowToolMessages();
     $assistantIcon = $buttonIcon ?? config('filament-copilot.button_icon', 'heroicon-o-sparkles');
 @endphp
 
@@ -17,7 +18,7 @@
             <x-filament::icon icon="heroicon-o-user" class="w-4 h-4 text-gray-600 dark:text-gray-300" />
         </div>
     </div>
-@elseif($isToolCall || $isToolResult || $isTool)
+@elseif($showToolMessages && ($isToolCall || $isToolResult || $isTool))
     {{-- Collapsible tool call box --}}
     @php
         $toolName = $msg['tool_name'] ?? ($msg['name'] ?? 'Tool');

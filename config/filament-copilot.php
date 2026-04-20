@@ -125,6 +125,8 @@ return [
 
     'icon' => 'heroicon-o-sparkles',
 
+    'show_tool_messages' => true,
+
     /*
     |--------------------------------------------------------------------------
     | System Prompt
