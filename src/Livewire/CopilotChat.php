@@ -30,6 +30,8 @@ class CopilotChat extends Component
 
     public array $quickActions = [];
 
+    public $buttonIcon = 'heroicon-o-sparkles';
+
     public function mount(): void
     {
         $this->loadConversations();
@@ -37,8 +39,10 @@ class CopilotChat extends Component
         try {
             $plugin = FilamentCopilotPlugin::get();
             $this->quickActions = $plugin->getQuickActions();
+            $this->buttonIcon = $plugin->getIcon();
         } catch (\Throwable) {
             $this->quickActions = config('filament-copilot.quick_actions', []);
+            $this->buttonIcon = config('filament-copilot.button_icon', 'heroicon-o-sparkles');
         }
     }
 

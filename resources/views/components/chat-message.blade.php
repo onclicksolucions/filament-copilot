@@ -5,6 +5,7 @@
     $isTool = ($msg['role'] ?? '') === 'tool';
     $isToolCall = ($msg['role'] ?? '') === 'tool_call';
     $isToolResult = ($msg['role'] ?? '') === 'tool_result';
+    $assistantIcon = $buttonIcon ?? config('filament-copilot.button_icon', 'heroicon-o-sparkles');
 @endphp
 
 @if ($isUser)
@@ -74,7 +75,7 @@
     <div class="flex items-start gap-2.5">
         <div
             class="w-7 h-7 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center shrink-0 mt-0.5">
-            <x-filament::icon icon="heroicon-o-sparkles" class="w-4 h-4 text-primary-600 dark:text-primary-400" />
+            <x-filament::icon :icon="$assistantIcon" class="w-4 h-4 text-primary-600 dark:text-primary-400" />
         </div>
         <div
             class="min-w-0 max-w-[85%] rounded-2xl rounded-tl-md px-3.5 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100">

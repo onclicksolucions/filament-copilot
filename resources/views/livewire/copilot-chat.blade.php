@@ -281,8 +281,7 @@
             class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900 shrink-0">
             <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center">
-                    <x-filament::icon icon="heroicon-o-sparkles"
-                        class="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                    <x-filament::icon :icon="$buttonIcon" class="w-5 h-5 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h2 class="text-base font-semibold leading-6 text-gray-950 dark:text-white">
                     {{ __('filament-copilot::filament-copilot.title') }}</h2>
@@ -376,7 +375,7 @@
                         class="flex flex-col items-center justify-center h-full text-center text-gray-400 dark:text-gray-500 gap-4 px-4">
                         <div
                             class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center">
-                            <x-filament::icon icon="heroicon-o-sparkles"
+                            <x-filament::icon :icon="$buttonIcon"
                                 class="w-8 h-8 text-primary-400 dark:text-primary-500" />
                         </div>
                         <div>
@@ -405,7 +404,10 @@
                     </div>
                 @else
                     @foreach ($messages as $msg)
-                        @include('filament-copilot::components.chat-message', ['msg' => $msg])
+                        @include('filament-copilot::components.chat-message', [
+                            'msg' => $msg,
+                            'buttonIcon' => $buttonIcon,
+                        ])
                     @endforeach
                 @endif
 
@@ -499,8 +501,7 @@
                     data-streaming-overlay class="flex items-start gap-2.5">
                     <div
                         class="w-7 h-7 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center shrink-0 mt-0.5">
-                        <x-filament::icon icon="heroicon-o-sparkles"
-                            class="w-4 h-4 text-primary-600 dark:text-primary-400" />
+                        <x-filament::icon :icon="$buttonIcon" class="w-4 h-4 text-primary-600 dark:text-primary-400" />
                     </div>
                     <div
                         class="min-w-0 max-w-[85%] rounded-2xl rounded-tl-md px-3.5 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100">
@@ -517,8 +518,7 @@
                 <div wire:loading wire:target="sendMessage" x-show="!isStreaming" class="flex items-start gap-2.5">
                     <div
                         class="w-7 h-7 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center shrink-0 mt-0.5">
-                        <x-filament::icon icon="heroicon-o-sparkles"
-                            class="w-4 h-4 text-primary-600 dark:text-primary-400" />
+                        <x-filament::icon :icon="$buttonIcon" class="w-4 h-4 text-primary-600 dark:text-primary-400" />
                     </div>
                     <div
                         class="flex items-center gap-1.5 py-2.5 px-3.5 bg-gray-100 dark:bg-gray-800 rounded-2xl rounded-tl-md">
@@ -536,7 +536,7 @@
                     <div class="flex items-start gap-2.5">
                         <div
                             class="w-7 h-7 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center shrink-0 mt-0.5">
-                            <x-filament::icon icon="heroicon-o-sparkles"
+                            <x-filament::icon :icon="$buttonIcon"
                                 class="w-4 h-4 text-primary-600 dark:text-primary-400" />
                         </div>
                         <div

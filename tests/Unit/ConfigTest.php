@@ -17,6 +17,10 @@ it('has chat configuration', function () {
     expect(config('filament-copilot.chat'))->toBeArray();
 });
 
+it('has default button icon configuration', function () {
+    expect(config('filament-copilot.button_icon'))->toBe('heroicon-o-sparkles');
+});
+
 it('has rate limit configuration', function () {
     expect(config('filament-copilot.rate_limits.enabled'))->toBeFalse()
         ->and(config('filament-copilot.rate_limits.max_messages_per_hour'))->toBe(60)
@@ -37,5 +41,3 @@ it('has memory configuration', function () {
 it('respects authorization by default', function () {
     expect(config('filament-copilot.respect_authorization'))->toBeTrue();
 });
-
-

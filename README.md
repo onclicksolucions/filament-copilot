@@ -12,58 +12,65 @@ Filament Copilot integrates directly into your Filament panels with a chat inter
 
 ## Table of Contents
 
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Compatibility](#compatibility)
-- [Requirements](#requirements)
-- [Installation](#installation)
-  - [Step 1 — Install via Composer](#step-1--install-via-composer)
-  - [Step 2 — Run the Install Command](#step-2--run-the-install-command)
-  - [Step 3 — Manual Installation (Alternative)](#step-3--manual-installation-alternative)
-- [Configuration](#configuration)
-  - [AI Provider & Model](#ai-provider--model)
-  - [Rate Limiting](#rate-limiting)
-  - [Token Budget](#token-budget)
-  - [Audit Logging](#audit-logging)
-  - [Agent Memory](#agent-memory)
-  - [Management Dashboard](#management-dashboard)
-  - [Quick Actions](#quick-actions)
-  - [System Prompt](#system-prompt)
-  - [Global Tools](#global-tools)
-- [Panel Registration](#panel-registration)
-  - [Basic Registration](#basic-registration)
-  - [Full Configuration via Plugin API](#full-configuration-via-plugin-api)
-- [Making Resources Copilot-Enabled](#making-resources-copilot-enabled)
-- [Making Pages Copilot-Enabled](#making-pages-copilot-enabled)
-- [Making Widgets Copilot-Enabled](#making-widgets-copilot-enabled)
-- [Creating Copilot Tools](#creating-copilot-tools)
-  - [Using the Generator Command](#using-the-generator-command)
-  - [Tool Templates](#tool-templates)
-  - [Writing a Custom Tool](#writing-a-custom-tool)
-  - [Folder Structure](#folder-structure)
-  - [Registering Tools](#registering-tools)
-- [Built-in Tools](#built-in-tools)
-- [User Model Setup](#user-model-setup)
-- [How It Works](#how-it-works)
-  - [Architecture](#architecture)
-  - [Streaming](#streaming)
-  - [Agent & Context Building](#agent--context-building)
-  - [Tool Execution Flow](#tool-execution-flow)
-- [Events](#events)
-- [Models & Database](#models--database)
-- [Management Dashboard](#management-dashboard-1)
-- [Customization](#customization)
-  - [Custom System Prompt](#custom-system-prompt)
-  - [Authorization](#authorization)
-  - [Translations](#translations)
-  - [Views](#views)
-  - [Publishing Stubs](#publishing-stubs)
-- [Testing](#testing)
-- [Supported AI Providers](#supported-ai-providers)
-- [Contributing](#contributing)
-- [Security](#security)
-- [Credits](#credits)
-- [License](#license)
+- [Filament Copilot](#filament-copilot)
+  - [Table of Contents](#table-of-contents)
+  - [Screenshots](#screenshots)
+  - [Features](#features)
+  - [Compatibility](#compatibility)
+  - [Requirements](#requirements)
+  - [Installation](#installation)
+    - [Step 1 — Install via Composer](#step-1--install-via-composer)
+    - [Step 2 — Run the Install Command](#step-2--run-the-install-command)
+    - [Step 3 — Manual Installation (Alternative)](#step-3--manual-installation-alternative)
+  - [Configuration](#configuration)
+    - [AI Provider \& Model](#ai-provider--model)
+    - [Rate Limiting](#rate-limiting)
+    - [Token Budget](#token-budget)
+    - [Audit Logging](#audit-logging)
+    - [Agent Memory](#agent-memory)
+    - [Management Dashboard](#management-dashboard)
+    - [Quick Actions](#quick-actions)
+    - [Icon](#icon)
+    - [System Prompt](#system-prompt)
+    - [Global Tools](#global-tools)
+  - [Panel Registration](#panel-registration)
+    - [Basic Registration](#basic-registration)
+    - [Full Configuration via Plugin API](#full-configuration-via-plugin-api)
+  - [Making Resources Copilot-Enabled](#making-resources-copilot-enabled)
+  - [Making Pages Copilot-Enabled](#making-pages-copilot-enabled)
+  - [Making Widgets Copilot-Enabled](#making-widgets-copilot-enabled)
+  - [Creating Copilot Tools](#creating-copilot-tools)
+    - [Using the Generator Command](#using-the-generator-command)
+    - [Tool Templates](#tool-templates)
+    - [Writing a Custom Tool](#writing-a-custom-tool)
+    - [Folder Structure](#folder-structure)
+    - [Registering Tools](#registering-tools)
+  - [Built-in Tools](#built-in-tools)
+  - [User Model Setup](#user-model-setup)
+  - [How It Works](#how-it-works)
+    - [Architecture](#architecture)
+    - [Streaming](#streaming)
+    - [Agent \& Context Building](#agent--context-building)
+    - [Tool Execution Flow](#tool-execution-flow)
+  - [Events](#events)
+  - [Models \& Database](#models--database)
+    - [Enums](#enums)
+  - [Management Dashboard](#management-dashboard-1)
+  - [Customization](#customization)
+    - [Custom System Prompt](#custom-system-prompt)
+    - [Authorization](#authorization)
+    - [Translations](#translations)
+    - [Views](#views)
+    - [Publishing Stubs](#publishing-stubs)
+  - [Testing](#testing)
+  - [Supported AI Providers](#supported-ai-providers)
+  - [Contributing](#contributing)
+    - [How to Contribute](#how-to-contribute)
+    - [Reporting Issues](#reporting-issues)
+    - [Development Setup](#development-setup)
+  - [Security](#security)
+  - [Credits](#credits)
+  - [License](#license)
 
 ---
 
@@ -296,6 +303,14 @@ Enable the built-in management UI to view conversations, audit logs, rate limits
 
 Define one-click prompt shortcuts that appear in the chat interface.
 
+### Icon
+
+```php
+'icon' => 'heroicon-o-sparkles',
+```
+
+Controls the main Copilot icon used in the topbar trigger and assistant/chat sparkles UI. Set this to any Filament-compatible icon name.
+
 ### System Prompt
 
 ```php
@@ -324,6 +339,7 @@ Register the plugin in your Filament panel provider:
 
 ```php
 use EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin;
+use Filament\Support\Icons\Heroicon;
 
 public function panel(Panel $panel): Panel
 {
@@ -347,6 +363,7 @@ public function panel(Panel $panel): Panel
             FilamentCopilotPlugin::make()
                 ->provider('anthropic')
                 ->model('claude-sonnet-4')
+                ->buttonIcon(Heroicon::ChatBubbleLeft)
                 ->systemPrompt('You are a helpful admin assistant.')
                 ->globalTools([
                     \App\CopilotTools\SearchEverythingTool::class,

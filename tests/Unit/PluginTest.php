@@ -5,6 +5,16 @@ use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Tools\Request;
 
+enum TestButtonIcon: string
+{
+    case ChatBubbleLeft = 'heroicon-o-chat-bubble-left';
+}
+
+class TestButtonIconConstants
+{
+    public const ChatBubbleLeft = 'heroicon-o-chat-bubble-left';
+}
+
 it('creates plugin instance', function () {
     $plugin = FilamentCopilotPlugin::make();
 
@@ -41,6 +51,24 @@ it('configures quick actions', function () {
         ->and($plugin->getQuickActions()[0]['label'])->toBe('Help');
 });
 
+it('configures button icon', function () {
+    $plugin = FilamentCopilotPlugin::make()->icon('heroicon-o-bolt');
+
+    expect($plugin->getIcon())->toBe('heroicon-o-bolt');
+});
+
+it('configures button icon from backed enum', function () {
+    $plugin = FilamentCopilotPlugin::make()->icon(TestButtonIcon::ChatBubbleLeft);
+
+    expect($plugin->getIcon())->toBe('heroicon-o-chat-bubble-left');
+});
+
+it('configures button icon from class member string', function () {
+    $plugin = FilamentCopilotPlugin::make()->icon(TestButtonIconConstants::class . '::ChatBubbleLeft');
+
+    expect($plugin->getIcon())->toBe('heroicon-o-chat-bubble-left');
+});
+
 it('configures global tools', function () {
     $tool = new class implements Tool
     {
@@ -66,7 +94,7 @@ it('configures global tools', function () {
 });
 
 it('configures authorize callback', function () {
-    $plugin = FilamentCopilotPlugin::make()->authorizeUsing(fn () => true);
+    $plugin = FilamentCopilotPlugin::make()->authorizeUsing(fn() => true);
 
     expect($plugin->getAuthorizeUsing())->toBeCallable();
 });

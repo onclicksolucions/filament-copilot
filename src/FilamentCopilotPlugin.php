@@ -12,13 +12,22 @@ use EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits\CopilotRateLimitRes
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Facades\Filament;
+use Filament\Support\Concerns\EvaluatesClosures;
+use Filament\Support\Concerns\HasIcon;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Blade;
+use BackedEnum;
+use Illuminate\Contracts\Support\Htmlable;
 
 class FilamentCopilotPlugin implements Plugin
 {
+    use EvaluatesClosures;
+    use HasIcon {
+        getIcon as parentGetIcon;
+    }
+
     protected bool $managementEnabled = false;
 
     protected ?string $managementGuard = null;
@@ -286,7 +295,7 @@ class FilamentCopilotPlugin implements Plugin
         // Place the trigger button in the top bar next to global search
         FilamentView::registerRenderHook(
             PanelsRenderHook::GLOBAL_SEARCH_AFTER,
-            fn (): string => $this->isAuthorized()
+            fn(): string => $this->isAuthorized()
                 ? Blade::render('@livewire(\'filament-copilot-button\')')
                 : '',
         );
@@ -294,9 +303,13 @@ class FilamentCopilotPlugin implements Plugin
         // Place the chat modal at the end of the body
         FilamentView::registerRenderHook(
             PanelsRenderHook::BODY_END,
-            fn (): string => $this->isAuthorized()
+            fn(): string => $this->isAuthorized()
                 ? Blade::render('@livewire(\'filament-copilot-chat\')')
                 : '',
         );
+    }
+
+    public function getIcon(string | BackedEnum | Htmlable | null $default = null): string | BackedEnum | Htmlable | null {
+        return $this->parentGetIcon($default ?? config('filament-copilot.icon', 'heroicon-o-sparkles'));
     }
 }

@@ -11,12 +11,15 @@ class CopilotButton extends Component
 {
     public array $quickActions = [];
 
+    public $buttonIcon = 'heroicon-o-sparkles';
+
     public function mount(): void
     {
         try {
             $plugin = FilamentCopilotPlugin::get();
+            $this->buttonIcon = $plugin->getIcon();
             $this->quickActions = $plugin->getQuickActions();
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
             $this->quickActions = config('filament-copilot.quick_actions', []);
         }
     }
