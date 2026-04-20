@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Tools;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotAgentMemory;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Tools\Request;
 use Stringable;
@@ -30,9 +30,10 @@ class RecallTool extends BaseTool
         }
 
         $key = isset($request['key']) ? (string) $request['key'] : null;
+        $agentMemoryModel = CopilotModels::agentMemory();
 
         if ($key) {
-            $value = CopilotAgentMemory::recall(
+            $value = $agentMemoryModel::recall(
                 participant: $this->user,
                 panelId: $this->panelId,
                 key: $key,
@@ -46,7 +47,7 @@ class RecallTool extends BaseTool
             return "{$key}: {$value}";
         }
 
-        $memories = CopilotAgentMemory::recallAll(
+        $memories = $agentMemoryModel::recallAll(
             participant: $this->user,
             panelId: $this->panelId,
             tenant: $this->tenant,

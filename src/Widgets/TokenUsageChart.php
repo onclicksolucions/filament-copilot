@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Widgets;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotTokenUsage;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
 
@@ -24,15 +24,16 @@ class TokenUsageChart extends ChartWidget
     protected function getData(): array
     {
         $days = collect(range(29, 0))->map(fn ($i) => now()->subDays($i)->toDateString());
+        $tokenUsageModel = CopilotModels::tokenUsage();
 
-        $usage = CopilotTokenUsage::query()
+        $usage = $tokenUsageModel::query()
             ->where('usage_date', '>=', now()->subDays(30)->toDateString())
             ->selectRaw('usage_date, SUM(input_tokens) as input_sum, SUM(output_tokens) as output_sum')
             ->groupBy('usage_date')
             ->pluck('input_sum', 'usage_date')
             ->toArray();
 
-        $outputUsage = CopilotTokenUsage::query()
+        $outputUsage = $tokenUsageModel::query()
             ->where('usage_date', '>=', now()->subDays(30)->toDateString())
             ->selectRaw('usage_date, SUM(output_tokens) as output_sum')
             ->groupBy('usage_date')

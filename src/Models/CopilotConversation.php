@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Models;
 
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class CopilotConversation extends Model
 {
     use HasUlids;
+
+    protected $table = 'copilot_conversations';
 
     protected $fillable = [
         'participant_type',
@@ -42,17 +45,17 @@ class CopilotConversation extends Model
 
     public function messages(): HasMany
     {
-        return $this->hasMany(CopilotMessage::class, 'conversation_id');
+        return $this->hasMany(CopilotModels::message(), 'conversation_id');
     }
 
     public function auditLogs(): HasMany
     {
-        return $this->hasMany(CopilotAuditLog::class, 'conversation_id');
+        return $this->hasMany(CopilotModels::auditLog(), 'conversation_id');
     }
 
     public function tokenUsages(): HasMany
     {
-        return $this->hasMany(CopilotTokenUsage::class, 'conversation_id');
+        return $this->hasMany(CopilotModels::tokenUsage(), 'conversation_id');
     }
 
     public function latestMessage(): HasMany

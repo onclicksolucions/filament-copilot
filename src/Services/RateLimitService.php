@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Services;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotMessage;
 use EslamRedaDiv\FilamentCopilot\Models\CopilotRateLimit;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotTokenUsage;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Model;
 
 class RateLimitService
@@ -55,18 +53,21 @@ class RateLimitService
         ?string $model = null,
         ?string $provider = null,
     ): void {
-        CopilotTokenUsage::record(
+        $tokenUsageModel = CopilotModels::tokenUsage();
+        $conversationModel = CopilotModels::conversation();
+
+        $tokenUsageModel::record(
             participant: $user,
             panelId: $panelId,
             inputTokens: $inputTokens,
             outputTokens: $outputTokens,
             tenant: $tenant,
             conversation: $conversationId
-                ? CopilotConversation::query()
-                    ->forPanel($panelId)
-                    ->forParticipant($user)
-                    ->forTenant($tenant)
-                    ->find($conversationId)
+                ? $conversationModel::query()
+                ->forPanel($panelId)
+                ->forParticipant($user)
+                ->forTenant($tenant)
+                ->find($conversationId)
                 : null,
             model: $model,
             provider: $provider,
@@ -106,7 +107,9 @@ class RateLimitService
 
     protected function getLimits(Model $user, string $panelId, ?Model $tenant): ?CopilotRateLimit
     {
-        return CopilotRateLimit::query()
+        $rateLimitModel = CopilotModels::rateLimit();
+
+        return $rateLimitModel::query()
             ->forPanel($panelId)
             ->forParticipant($user)
             ->forTenant($tenant)
@@ -115,7 +118,9 @@ class RateLimitService
 
     protected function getOrCreateLimits(Model $user, string $panelId, ?Model $tenant): CopilotRateLimit
     {
-        return CopilotRateLimit::firstOrCreate(
+        $rateLimitModel = CopilotModels::rateLimit();
+
+        return $rateLimitModel::firstOrCreate(
             [
                 'panel_id' => $panelId,
                 'participant_type' => $user->getMorphClass(),
@@ -174,7 +179,9 @@ class RateLimitService
 
     protected function getMessagesInLastHour(Model $user, string $panelId, ?Model $tenant): int
     {
-        return CopilotMessage::query()
+        $messageModel = CopilotModels::message();
+
+        return $messageModel::query()
             ->whereHas('conversation', function ($q) use ($user, $panelId, $tenant) {
                 $q->forPanel($panelId)->forParticipant($user);
                 if ($tenant) {
@@ -188,7 +195,9 @@ class RateLimitService
 
     protected function getMessagesInLastDay(Model $user, string $panelId, ?Model $tenant): int
     {
-        return CopilotMessage::query()
+        $messageModel = CopilotModels::message();
+
+        return $messageModel::query()
             ->whereHas('conversation', function ($q) use ($user, $panelId, $tenant) {
                 $q->forPanel($panelId)->forParticipant($user);
                 if ($tenant) {
@@ -202,7 +211,9 @@ class RateLimitService
 
     protected function getTokensInLastHour(Model $user, string $panelId, ?Model $tenant): int
     {
-        $query = CopilotTokenUsage::query()
+        $tokenUsageModel = CopilotModels::tokenUsage();
+
+        $query = $tokenUsageModel::query()
             ->forParticipant($user)
             ->forPanel($panelId)
             ->where('created_at', '>=', now()->subHour());
@@ -217,7 +228,9 @@ class RateLimitService
 
     protected function getTokensInLastDay(Model $user, string $panelId, ?Model $tenant): int
     {
-        $query = CopilotTokenUsage::query()
+        $tokenUsageModel = CopilotModels::tokenUsage();
+
+        $query = $tokenUsageModel::query()
             ->forParticipant($user)
             ->forPanel($panelId)
             ->where('created_at', '>=', now()->subDay());

@@ -12,6 +12,8 @@ class CopilotRateLimit extends Model
 {
     use HasUlids;
 
+    protected $table = 'copilot_rate_limits';
+
     protected $fillable = [
         'panel_id',
         'tenant_type',

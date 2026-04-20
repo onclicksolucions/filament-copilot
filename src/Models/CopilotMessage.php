@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Models;
 
 use EslamRedaDiv\FilamentCopilot\Enums\MessageRole;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class CopilotMessage extends Model
 {
     use HasUlids;
+
+    protected $table = 'copilot_messages';
 
     protected $fillable = [
         'conversation_id',
@@ -35,12 +38,12 @@ class CopilotMessage extends Model
 
     public function conversation(): BelongsTo
     {
-        return $this->belongsTo(CopilotConversation::class, 'conversation_id');
+        return $this->belongsTo(CopilotModels::conversation(), 'conversation_id');
     }
 
     public function toolCalls(): HasMany
     {
-        return $this->hasMany(CopilotToolCall::class, 'message_id');
+        return $this->hasMany(CopilotModels::toolCall(), 'message_id');
     }
 
     public function scopeByRole($query, MessageRole $role)

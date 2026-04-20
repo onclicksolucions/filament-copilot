@@ -6,12 +6,14 @@ namespace EslamRedaDiv\FilamentCopilot;
 
 use EslamRedaDiv\FilamentCopilot\Commands\InstallCommand;
 use EslamRedaDiv\FilamentCopilot\Commands\MakeCopilotToolCommand;
+use EslamRedaDiv\FilamentCopilot\Contracts\CopilotModelRegistry;
 use EslamRedaDiv\FilamentCopilot\Livewire\ConversationSidebar;
 use EslamRedaDiv\FilamentCopilot\Livewire\CopilotButton;
 use EslamRedaDiv\FilamentCopilot\Livewire\CopilotChat;
 use EslamRedaDiv\FilamentCopilot\Services\ConversationManager;
 use EslamRedaDiv\FilamentCopilot\Services\ExportService;
 use EslamRedaDiv\FilamentCopilot\Services\RateLimitService;
+use EslamRedaDiv\FilamentCopilot\Support\ConfigCopilotModelRegistry;
 use EslamRedaDiv\FilamentCopilot\Services\ToolRegistry;
 use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
@@ -38,6 +40,12 @@ class FilamentCopilotServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
+        $this->app->singleton(CopilotModelRegistry::class, function ($app) {
+            $registryClass = config('filament-copilot.model_registry', ConfigCopilotModelRegistry::class);
+
+            return $app->make($registryClass);
+        });
+
         $this->app->singleton(RateLimitService::class);
         $this->app->singleton(ConversationManager::class);
         $this->app->singleton(ToolRegistry::class);

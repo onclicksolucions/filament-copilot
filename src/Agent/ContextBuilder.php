@@ -7,7 +7,7 @@ namespace EslamRedaDiv\FilamentCopilot\Agent;
 use EslamRedaDiv\FilamentCopilot\Discovery\PageInspector;
 use EslamRedaDiv\FilamentCopilot\Discovery\ResourceInspector;
 use EslamRedaDiv\FilamentCopilot\Discovery\WidgetInspector;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotAgentMemory;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Model;
 
 class ContextBuilder
@@ -131,7 +131,9 @@ PROMPT;
             return '';
         }
 
-        $memories = CopilotAgentMemory::recallAll(
+        $agentMemoryModel = CopilotModels::agentMemory();
+
+        $memories = $agentMemoryModel::recallAll(
             $this->user,
             $this->panelId,
             $this->tenant,

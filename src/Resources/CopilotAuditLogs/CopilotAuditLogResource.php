@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Resources\CopilotAuditLogs;
 
 use EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotAuditLog;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotAuditLogs\Pages\ListCopilotAuditLogs;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotAuditLogs\Tables\CopilotAuditLogsTable;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 
 class CopilotAuditLogResource extends Resource
 {
-    protected static ?string $model = CopilotAuditLog::class;
+    protected static ?string $model = null;
 
     protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-shield-check';
 
@@ -30,6 +30,11 @@ class CopilotAuditLogResource extends Resource
     public static function getModelLabel(): string
     {
         return __('filament-copilot::filament-copilot.audit_log');
+    }
+
+    public static function getModel(): string
+    {
+        return CopilotModels::auditLog();
     }
 
     public static function canAccess(): bool

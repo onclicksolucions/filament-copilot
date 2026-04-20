@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Services;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
 use EslamRedaDiv\FilamentCopilot\Models\CopilotMessage;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Model;
 
 class ExportService
@@ -15,7 +15,9 @@ class ExportService
      */
     public function toMarkdown(string $conversationId, Model $user, string $panelId, ?Model $tenant = null): ?string
     {
-        $conversation = CopilotConversation::query()
+        $conversationModel = CopilotModels::conversation();
+
+        $conversation = $conversationModel::query()
             ->forPanel($panelId)
             ->forParticipant($user)
             ->forTenant($tenant)
@@ -50,7 +52,7 @@ class ExportService
             $lines[] = '';
         }
 
-        $totalTokens = $conversation->messages->sum(fn (CopilotMessage $m) => ($m->input_tokens ?? 0) + ($m->output_tokens ?? 0));
+        $totalTokens = $conversation->messages->sum(fn(CopilotMessage $m) => ($m->input_tokens ?? 0) + ($m->output_tokens ?? 0));
         $lines[] = '---';
         $lines[] = '';
         $lines[] = "*Total tokens used: {$totalTokens}*";

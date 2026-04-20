@@ -12,6 +12,8 @@ class CopilotAgentMemory extends Model
 {
     use HasUlids;
 
+    protected $table = 'copilot_agent_memories';
+
     protected $fillable = [
         'participant_type',
         'participant_id',

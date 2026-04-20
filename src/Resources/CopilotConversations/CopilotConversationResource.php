@@ -5,19 +5,19 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations;
 
 use EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations\Pages\ListCopilotConversations;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations\Pages\ViewCopilotConversation;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations\Schemas\CopilotConversationForm;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations\Schemas\CopilotConversationInfolist;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations\Tables\CopilotConversationsTable;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 
 class CopilotConversationResource extends Resource
 {
-    protected static ?string $model = CopilotConversation::class;
+    protected static ?string $model = null;
 
     protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
@@ -33,6 +33,11 @@ class CopilotConversationResource extends Resource
     public static function getModelLabel(): string
     {
         return __('filament-copilot::filament-copilot.conversation');
+    }
+
+    public static function getModel(): string
+    {
+        return CopilotModels::conversation();
     }
 
     public static function canAccess(): bool

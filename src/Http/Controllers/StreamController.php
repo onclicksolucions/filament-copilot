@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Http\Controllers;
 
 use EslamRedaDiv\FilamentCopilot\Agent\CopilotAgent;
+use EslamRedaDiv\FilamentCopilot\Contracts\CopilotModelRegistry;
 use EslamRedaDiv\FilamentCopilot\Enums\ToolCallStatus;
 use EslamRedaDiv\FilamentCopilot\Events\CopilotMessageSent;
 use EslamRedaDiv\FilamentCopilot\Events\CopilotResponseReceived;
 use EslamRedaDiv\FilamentCopilot\Events\CopilotToolExecuted;
 use EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
 use EslamRedaDiv\FilamentCopilot\Models\CopilotToolCall;
 use EslamRedaDiv\FilamentCopilot\Services\ConversationManager;
 use EslamRedaDiv\FilamentCopilot\Services\RateLimitService;
@@ -56,6 +56,10 @@ class StreamController
         $content = $request->input('message');
         $conversationId = $request->input('conversation_id');
 
+        /** @var CopilotModelRegistry $modelRegistry */
+        $modelRegistry = app(CopilotModelRegistry::class);
+        $conversationModel = $modelRegistry->conversation();
+
         /** @var RateLimitService $rateLimitService */
         $rateLimitService = app(RateLimitService::class);
 
@@ -70,7 +74,7 @@ class StreamController
         $conversationManager = app(ConversationManager::class);
 
         if ($conversationId) {
-            $conversation = CopilotConversation::query()
+            $conversation = $conversationModel::query()
                 ->forPanel($panelId)
                 ->forParticipant($user)
                 ->forTenant($tenant)
@@ -268,7 +272,7 @@ class StreamController
     protected function sendSseEvent(string $event, array $data): void
     {
         echo "event: {$event}\n";
-        echo 'data: '.json_encode($data, JSON_UNESCAPED_UNICODE)."\n\n";
+        echo 'data: ' . json_encode($data, JSON_UNESCAPED_UNICODE) . "\n\n";
 
         if (ob_get_level()) {
             ob_flush();

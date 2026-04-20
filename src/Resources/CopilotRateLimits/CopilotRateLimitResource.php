@@ -5,19 +5,19 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits;
 
 use EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotRateLimit;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits\Pages\CreateCopilotRateLimit;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits\Pages\EditCopilotRateLimit;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits\Pages\ListCopilotRateLimits;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits\Schemas\CopilotRateLimitForm;
 use EslamRedaDiv\FilamentCopilot\Resources\CopilotRateLimits\Tables\CopilotRateLimitsTable;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 
 class CopilotRateLimitResource extends Resource
 {
-    protected static ?string $model = CopilotRateLimit::class;
+    protected static ?string $model = null;
 
     protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-clock';
 
@@ -33,6 +33,11 @@ class CopilotRateLimitResource extends Resource
     public static function getModelLabel(): string
     {
         return __('filament-copilot::filament-copilot.rate_limit');
+    }
+
+    public static function getModel(): string
+    {
+        return CopilotModels::rateLimit();
     }
 
     public static function canAccess(): bool

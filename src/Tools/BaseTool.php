@@ -7,8 +7,7 @@ namespace EslamRedaDiv\FilamentCopilot\Tools;
 use EslamRedaDiv\FilamentCopilot\Enums\MessageRole;
 use EslamRedaDiv\FilamentCopilot\Enums\ToolCallStatus;
 use EslamRedaDiv\FilamentCopilot\Events\CopilotToolExecuted;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotToolCall;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use EslamRedaDiv\FilamentCopilot\Tools\Concerns\LogsAudit;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Ai\Contracts\Tool;
@@ -57,7 +56,9 @@ abstract class BaseTool implements Tool
     {
         $messageId ??= $this->resolveMessageId();
 
-        $toolCall = new CopilotToolCall([
+        $toolCallModel = CopilotModels::toolCall();
+
+        $toolCall = new $toolCallModel([
             'message_id' => $messageId,
             'tool_name' => $toolName,
             'tool_input' => $input ?? [],
@@ -82,7 +83,9 @@ abstract class BaseTool implements Tool
             return null;
         }
 
-        $conversation = CopilotConversation::query()
+        $conversationModel = CopilotModels::conversation();
+
+        $conversation = $conversationModel::query()
             ->forPanel($this->panelId)
             ->forParticipant($this->user)
             ->forTenant($this->tenant)

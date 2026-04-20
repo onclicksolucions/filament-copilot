@@ -135,4 +135,25 @@ return [
 
     'global_tools' => [],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Model Resolution
+    |--------------------------------------------------------------------------
+    | Customize which Eloquent model classes are used by the package.
+    | You may replace these with your own classes (typically extending the
+    | package defaults).
+    */
+
+    'model_registry' => EslamRedaDiv\FilamentCopilot\Support\ConfigCopilotModelRegistry::class,
+
+    'models' => [
+        'conversation' => EslamRedaDiv\FilamentCopilot\Models\CopilotConversation::class,
+        'message' => EslamRedaDiv\FilamentCopilot\Models\CopilotMessage::class,
+        'tool_call' => EslamRedaDiv\FilamentCopilot\Models\CopilotToolCall::class,
+        'audit_log' => EslamRedaDiv\FilamentCopilot\Models\CopilotAuditLog::class,
+        'token_usage' => EslamRedaDiv\FilamentCopilot\Models\CopilotTokenUsage::class,
+        'rate_limit' => EslamRedaDiv\FilamentCopilot\Models\CopilotRateLimit::class,
+        'agent_memory' => EslamRedaDiv\FilamentCopilot\Models\CopilotAgentMemory::class,
+    ],
+
 ];

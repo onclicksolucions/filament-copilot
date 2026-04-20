@@ -10,6 +10,7 @@ use EslamRedaDiv\FilamentCopilot\Events\CopilotConversationCreated;
 use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
 use EslamRedaDiv\FilamentCopilot\Models\CopilotMessage;
 use EslamRedaDiv\FilamentCopilot\Models\CopilotToolCall;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Model;
 
 class ConversationManager
@@ -23,7 +24,9 @@ class ConversationManager
         ?Model $tenant = null,
         ?string $title = null,
     ): CopilotConversation {
-        $conversation = CopilotConversation::create([
+        $conversationModel = CopilotModels::conversation();
+
+        $conversation = $conversationModel::create([
             'participant_type' => $user->getMorphClass(),
             'participant_id' => $user->getKey(),
             'panel_id' => $panelId,
@@ -48,7 +51,8 @@ class ConversationManager
         ]);
 
         // Auto-generate title from first user message if still default
-        if (config('filament-copilot.chat.title_auto_generate', true)
+        if (
+            config('filament-copilot.chat.title_auto_generate', true)
             && $conversation->title === 'New Conversation'
             && $conversation->messages()->where('role', MessageRole::User)->count() === 1
         ) {
@@ -86,7 +90,9 @@ class ConversationManager
         ?Model $tenant = null,
         int $limit = 20,
     ) {
-        return CopilotConversation::query()
+        $conversationModel = CopilotModels::conversation();
+
+        return $conversationModel::query()
             ->forPanel($panelId)
             ->forParticipant($user)
             ->forTenant($tenant)
@@ -105,7 +111,7 @@ class ConversationManager
             ->orderByDesc('created_at')
             ->get()
             ->reverse()
-            ->map(fn (CopilotMessage $message) => [
+            ->map(fn(CopilotMessage $message) => [
                 'role' => $message->role->value,
                 'content' => $message->content,
             ])
@@ -183,7 +189,7 @@ class ConversationManager
 
         // Truncate to 60 characters max
         if (mb_strlen($title) > 60) {
-            $title = mb_substr($title, 0, 57).'...';
+            $title = mb_substr($title, 0, 57) . '...';
         }
 
         return $title;

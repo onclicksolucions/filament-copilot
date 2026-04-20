@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Models;
 
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class CopilotTokenUsage extends Model
 {
     use HasUlids;
+
+    protected $table = 'copilot_token_usages';
 
     protected $fillable = [
         'conversation_id',
@@ -40,7 +43,7 @@ class CopilotTokenUsage extends Model
 
     public function conversation(): BelongsTo
     {
-        return $this->belongsTo(CopilotConversation::class, 'conversation_id');
+        return $this->belongsTo(CopilotModels::conversation(), 'conversation_id');
     }
 
     public function participant(): MorphTo

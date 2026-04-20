@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Resources\CopilotAuditLogs\Tables;
 
 use EslamRedaDiv\FilamentCopilot\Enums\AuditAction;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotAuditLog;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\ViewAction;
@@ -61,7 +61,7 @@ class CopilotAuditLogsTable
                     ->options(AuditAction::class),
                 SelectFilter::make('panel_id')
                     ->label(__('filament-copilot::filament-copilot.panel'))
-                    ->options(fn () => CopilotAuditLog::query()
+                    ->options(fn () => (CopilotModels::auditLog())::query()
                         ->distinct()
                         ->pluck('panel_id', 'panel_id')
                         ->toArray()),

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Models;
 
 use EslamRedaDiv\FilamentCopilot\Enums\ToolCallStatus;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CopilotToolCall extends Model
 {
     use HasUlids;
+
+    protected $table = 'copilot_tool_calls';
 
     protected $fillable = [
         'message_id',
@@ -33,7 +36,7 @@ class CopilotToolCall extends Model
 
     public function message(): BelongsTo
     {
-        return $this->belongsTo(CopilotMessage::class, 'message_id');
+        return $this->belongsTo(CopilotModels::message(), 'message_id');
     }
 
     public function isPending(): bool

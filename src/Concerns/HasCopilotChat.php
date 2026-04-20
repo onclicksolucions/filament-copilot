@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Concerns;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
@@ -14,6 +14,6 @@ trait HasCopilotChat
 {
     public function copilotConversations(): MorphMany
     {
-        return $this->morphMany(CopilotConversation::class, 'participant');
+        return $this->morphMany(CopilotModels::conversation(), 'participant');
     }
 }

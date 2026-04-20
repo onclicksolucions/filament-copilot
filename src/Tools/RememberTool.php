@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Tools;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotAgentMemory;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Tools\Request;
 use Stringable;
@@ -33,8 +33,10 @@ class RememberTool extends BaseTool
         $key = (string) $request['key'];
         $value = (string) $request['value'];
 
+        $agentMemoryModel = CopilotModels::agentMemory();
+
         // Check memory limit
-        $currentCount = CopilotAgentMemory::query()
+        $currentCount = $agentMemoryModel::query()
             ->forParticipant($this->user)
             ->forPanel($this->panelId)
             ->forTenant($this->tenant)
@@ -46,7 +48,7 @@ class RememberTool extends BaseTool
             return "Memory limit reached ({$maxMemories}). Please forget some memories first.";
         }
 
-        CopilotAgentMemory::remember(
+        $agentMemoryModel::remember(
             participant: $this->user,
             panelId: $this->panelId,
             key: $key,

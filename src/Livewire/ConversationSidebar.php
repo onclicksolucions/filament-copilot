@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Livewire;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
 use EslamRedaDiv\FilamentCopilot\Services\ConversationManager;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Facades\Filament;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -81,8 +81,9 @@ class ConversationSidebar extends Component
         }
 
         $tenant = Filament::getTenant();
+        $conversationModel = CopilotModels::conversation();
 
-        $conversation = CopilotConversation::query()
+        $conversation = $conversationModel::query()
             ->forPanel($panelId)
             ->forParticipant($user)
             ->forTenant($tenant)

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EslamRedaDiv\FilamentCopilot\Resources\CopilotConversations\Tables;
 
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -50,7 +50,7 @@ class CopilotConversationsTable
             ->filters([
                 SelectFilter::make('panel_id')
                     ->label(__('filament-copilot::filament-copilot.panel'))
-                    ->options(fn () => CopilotConversation::query()
+                    ->options(fn () => (CopilotModels::conversation())::query()
                         ->distinct()
                         ->pluck('panel_id', 'panel_id')
                         ->toArray()),

@@ -6,8 +6,7 @@ namespace EslamRedaDiv\FilamentCopilot\Agent\Middleware;
 
 use Closure;
 use EslamRedaDiv\FilamentCopilot\Enums\AuditAction;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotAuditLog;
-use EslamRedaDiv\FilamentCopilot\Models\CopilotConversation;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Ai\Prompts\AgentPrompt;
 
@@ -68,15 +67,18 @@ class AuditMiddleware
         ?string $recordKey = null,
         ?array $payload = null,
     ): void {
+        $conversationModel = CopilotModels::conversation();
+        $auditLogModel = CopilotModels::auditLog();
+
         $conversation = $conversationId
-            ? CopilotConversation::query()
+            ? $conversationModel::query()
                 ->forPanel($panelId)
                 ->forParticipant($user)
                 ->forTenant($tenant)
                 ->find($conversationId)
             : null;
 
-        CopilotAuditLog::log(
+        $auditLogModel::log(
             action: $action,
             participant: $user,
             panelId: $panelId,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EslamRedaDiv\FilamentCopilot\Models;
 
 use EslamRedaDiv\FilamentCopilot\Enums\AuditAction;
+use EslamRedaDiv\FilamentCopilot\Support\CopilotModels;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class CopilotAuditLog extends Model
 {
     use HasUlids;
+
+    protected $table = 'copilot_audit_logs';
 
     public $timestamps = false;
 
@@ -42,7 +45,7 @@ class CopilotAuditLog extends Model
 
     public function conversation(): BelongsTo
     {
-        return $this->belongsTo(CopilotConversation::class, 'conversation_id');
+        return $this->belongsTo(CopilotModels::conversation(), 'conversation_id');
     }
 
     public function participant(): MorphTo
