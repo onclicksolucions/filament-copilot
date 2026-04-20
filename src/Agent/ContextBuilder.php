@@ -150,5 +150,4 @@ PROMPT;
 
         return implode("\n", $lines);
     }
-
 }

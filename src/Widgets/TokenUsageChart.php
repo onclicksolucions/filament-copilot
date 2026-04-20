@@ -23,7 +23,7 @@ class TokenUsageChart extends ChartWidget
 
     protected function getData(): array
     {
-        $days = collect(range(29, 0))->map(fn ($i) => now()->subDays($i)->toDateString());
+        $days = collect(range(29, 0))->map(fn($i) => now()->subDays($i)->toDateString());
         $tokenUsageModel = CopilotModels::tokenUsage();
 
         $usage = $tokenUsageModel::query()
@@ -44,20 +44,20 @@ class TokenUsageChart extends ChartWidget
             'datasets' => [
                 [
                     'label' => __('filament-copilot::filament-copilot.input_tokens'),
-                    'data' => $days->map(fn ($d) => (int) ($usage[$d] ?? 0))->values()->toArray(),
+                    'data' => $days->map(fn($d) => (int) ($usage[$d] ?? 0))->values()->toArray(),
                     'borderColor' => '#3b82f6',
                     'backgroundColor' => 'rgba(59, 130, 246, 0.1)',
                     'fill' => true,
                 ],
                 [
                     'label' => __('filament-copilot::filament-copilot.output_tokens'),
-                    'data' => $days->map(fn ($d) => (int) ($outputUsage[$d] ?? 0))->values()->toArray(),
+                    'data' => $days->map(fn($d) => (int) ($outputUsage[$d] ?? 0))->values()->toArray(),
                     'borderColor' => '#10b981',
                     'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
                     'fill' => true,
                 ],
             ],
-            'labels' => $days->map(fn ($d) => Carbon::parse($d)->format('M d'))->toArray(),
+            'labels' => $days->map(fn($d) => Carbon::parse($d)->format('M d'))->toArray(),
         ];
     }
 

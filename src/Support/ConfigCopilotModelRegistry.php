@@ -82,7 +82,7 @@ class ConfigCopilotModelRegistry implements CopilotModelRegistry
         }
 
         if (! is_subclass_of($model, Model::class)) {
-            throw new InvalidArgumentException("Configured model class [{$model}] for filament-copilot.models.{$key} must extend ".Model::class.'.');
+            throw new InvalidArgumentException("Configured model class [{$model}] for filament-copilot.models.{$key} must extend " . Model::class . '.');
         }
 
         return $model;

@@ -127,7 +127,7 @@ class CopilotChat extends Component
     {
         $this->messages[] = [
             'role' => 'system',
-            'content' => __('filament-copilot::filament-copilot.error_occurred').': '.$error,
+            'content' => __('filament-copilot::filament-copilot.error_occurred') . ': ' . $error,
         ];
     }
 
@@ -231,7 +231,7 @@ class CopilotChat extends Component
 
         $this->conversations = $conversationManager
             ->getConversations($user, $panelId, $tenant)
-            ->map(fn ($c) => [
+            ->map(fn($c) => [
                 'id' => $c->id,
                 'title' => $c->title,
                 'updated_at' => $c->updated_at->diffForHumans(),
@@ -280,7 +280,7 @@ class CopilotChat extends Component
             return null;
         }
 
-        $filename = 'copilot-conversation-'.now()->format('Y-m-d-His').'.md';
+        $filename = 'copilot-conversation-' . now()->format('Y-m-d-His') . '.md';
 
         return response()->streamDownload(function () use ($markdown) {
             echo $markdown;

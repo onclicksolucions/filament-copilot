@@ -42,7 +42,7 @@ class TopUsersTable extends BaseWidget
             ->columns([
                 Tables\Columns\TextColumn::make('participant_type')
                     ->label(__('filament-copilot::filament-copilot.model'))
-                    ->formatStateUsing(fn (string $state): string => class_basename($state))
+                    ->formatStateUsing(fn(string $state): string => class_basename($state))
                     ->badge()
                     ->color('gray'),
                 Tables\Columns\TextColumn::make('participant_id')

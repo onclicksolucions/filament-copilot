@@ -72,10 +72,10 @@ class AuditMiddleware
 
         $conversation = $conversationId
             ? $conversationModel::query()
-                ->forPanel($panelId)
-                ->forParticipant($user)
-                ->forTenant($tenant)
-                ->find($conversationId)
+            ->forPanel($panelId)
+            ->forParticipant($user)
+            ->forTenant($tenant)
+            ->find($conversationId)
             : null;
 
         $auditLogModel::log(

@@ -23,7 +23,7 @@ class CopilotAuditLogsTable
                 TextColumn::make('action')
                     ->label(__('filament-copilot::filament-copilot.action'))
                     ->badge()
-                    ->color(fn (AuditAction $state): string => match (true) {
+                    ->color(fn(AuditAction $state): string => match (true) {
                         in_array($state, [AuditAction::RecordCreated, AuditAction::RecordUpdated, AuditAction::RecordDeleted]) => 'danger',
                         in_array($state, [AuditAction::PlanApproved, AuditAction::ApprovalGranted]) => 'success',
                         in_array($state, [AuditAction::PlanRejected, AuditAction::ApprovalDenied, AuditAction::ToolRejected]) => 'warning',
@@ -61,7 +61,7 @@ class CopilotAuditLogsTable
                     ->options(AuditAction::class),
                 SelectFilter::make('panel_id')
                     ->label(__('filament-copilot::filament-copilot.panel'))
-                    ->options(fn () => (CopilotModels::auditLog())::query()
+                    ->options(fn() => (CopilotModels::auditLog())::query()
                         ->distinct()
                         ->pluck('panel_id', 'panel_id')
                         ->toArray()),

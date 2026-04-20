@@ -127,7 +127,7 @@ class ConversationSidebar extends Component
 
         $this->conversations = $conversationManager
             ->getConversations($user, $panelId, $tenant)
-            ->map(fn ($c) => [
+            ->map(fn($c) => [
                 'id' => $c->id,
                 'title' => $c->title,
                 'updated_at' => $c->updated_at->diffForHumans(),

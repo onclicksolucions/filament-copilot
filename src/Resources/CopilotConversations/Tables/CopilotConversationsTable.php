@@ -50,7 +50,7 @@ class CopilotConversationsTable
             ->filters([
                 SelectFilter::make('panel_id')
                     ->label(__('filament-copilot::filament-copilot.panel'))
-                    ->options(fn () => (CopilotModels::conversation())::query()
+                    ->options(fn() => (CopilotModels::conversation())::query()
                         ->distinct()
                         ->pluck('panel_id', 'panel_id')
                         ->toArray()),
